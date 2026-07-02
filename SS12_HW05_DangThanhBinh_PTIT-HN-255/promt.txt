@@ -1,0 +1,33 @@
+================================================================================
+PROMPT 1: YÊU CẦU AI ĐÓNG VAI CODE REVIEWER & PHÂN TÍCH CODE SMELLS / SOLID VIOLATIONS
+================================================================================
+Bạn hãy đóng vai một Chuyên gia Đánh giá Mã nguồn (Senior Code Reviewer) với hơn 10 năm kinh nghiệm trong ngành lập trình.
+Hãy phân tích mã nguồn cũ của class OnboardingServiceImpl từ Bài tập 03 (được cung cấp dưới đây).
+Chỉ ra chi tiết:
+- Các Code Smells (Mùi code) như: Độc lập trách nhiệm bị vi phạm, ôm đồm quá nhiều xử lý (God Class/God Method), mã cứng, thiếu ghi log lỗi.
+- Các vi phạm nguyên lý SOLID, đặc biệt là Single Responsibility Principle (SRP) và Open/Closed Principle (OCP).
+- Nợ kỹ thuật (Technical Debt) có thể xảy ra khi hệ thống mở rộng.
+
+================================================================================
+PROMPT 2: YÊU CẦU AI THỰC HIỆN REFACTOR - CHUYỂN ĐỔI SANG CLEAN CODE & SOLID
+================================================================================
+Bạn hãy đóng vai một Senior Software Engineer thực hiện tái cấu trúc (Refactor) lại class OnboardingServiceImpl và các class liên quan dựa trên phân tích Code Review.
+
+Hãy triển khai các thay đổi sau:
+1. Tách biệt lớp Validation: Tạo một class OnboardingValidator độc lập để gánh vác toàn bộ logic nghiệp vụ kiểm tra trùng số điện thoại, trùng email, trùng CCCD (giảm tải cho Service, đảm bảo nguyên lý SRP).
+2. Chuẩn hóa lỗi bằng Global Exception Handler:
+   - Tạo class ErrorResponse DTO để gói cấu trúc lỗi duy nhất (status, errorCode, errorReason, timestamp).
+   - Thiết lập GlobalExceptionHandler sử dụng @RestControllerAdvice để bắt toàn bộ các lỗi ném từ Validator/Service và chuyển đổi sang ErrorResponse DTO.
+3. Bổ sung cơ chế ghi nhật ký SLF4J: Bổ sung log tại các điểm bắt đầu xử lý, cảnh báo trùng lặp và ghi nhận thành công.
+4. Làm sạch Service và Controller: Tái cấu trúc OnboardingServiceImpl và OnboardingController chỉ gọi sang Validator và thực thi luồng phối hợp chính gọn gàng.
+
+================================================================================
+PROMPT 3: YÊU CẦU AI LẬP BẢNG BÁO CÁO CẢI TIẾN HỆ THỐNG (IMPROVEMENT SUMMARY)
+================================================================================
+Bạn hãy lập bảng báo cáo so sánh chi tiết: "Mã nguồn trước Refactor vs Sau Refactor đã cải thiện được điều gì?".
+Nêu rõ các khía cạnh cải tiến:
+- Kiến trúc & Tổ chức thư mục.
+- Trách nhiệm của Service.
+- Định dạng dữ liệu lỗi trả về cho Client.
+- Khả năng kiểm thử (Testability) và bảo trì (Maintainability).
+- Giải pháp ghi nhật ký lỗi (Logging).
